@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EntdeckenRouteImport } from './routes/entdecken'
 import { Route as StartRouteImport } from './routes/start'
+import { Route as UnternehmenRouteImport } from './routes/unternehmen'
 import { Route as AuthenticatedCanvasRouteImport } from './routes/_authenticated/canvas'
 import { Route as AuthenticatedDeployRouteImport } from './routes/_authenticated/deploy'
 import { Route as AuthenticatedDeveloperRouteImport } from './routes/_authenticated/developer'
@@ -43,6 +44,11 @@ const StartRoute = StartRouteImport.update({
   path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnternehmenRoute = UnternehmenRouteImport.update({
+  id: '/unternehmen',
+  path: '/unternehmen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCanvasRoute = AuthenticatedCanvasRouteImport.update({
   id: '/canvas',
   path: '/canvas',
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/entdecken': typeof EntdeckenRoute
   '/start': typeof StartRoute
+  '/unternehmen': typeof UnternehmenRoute
   '/canvas': typeof AuthenticatedCanvasRoute
   '/deploy': typeof AuthenticatedDeployRoute
   '/developer': typeof AuthenticatedDeveloperRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/entdecken': typeof EntdeckenRoute
   '/start': typeof StartRoute
+  '/unternehmen': typeof UnternehmenRoute
   '/canvas': typeof AuthenticatedCanvasRoute
   '/deploy': typeof AuthenticatedDeployRoute
   '/developer': typeof AuthenticatedDeveloperRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/entdecken': typeof EntdeckenRoute
   '/start': typeof StartRoute
+  '/unternehmen': typeof UnternehmenRoute
   '/_authenticated/canvas': typeof AuthenticatedCanvasRoute
   '/_authenticated/deploy': typeof AuthenticatedDeployRoute
   '/_authenticated/developer': typeof AuthenticatedDeveloperRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/entdecken'
     | '/start'
+    | '/unternehmen'
     | '/canvas'
     | '/deploy'
     | '/developer'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/entdecken'
     | '/start'
+    | '/unternehmen'
     | '/canvas'
     | '/deploy'
     | '/developer'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/entdecken'
     | '/start'
+    | '/unternehmen'
     | '/_authenticated/canvas'
     | '/_authenticated/deploy'
     | '/_authenticated/developer'
@@ -136,6 +148,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   EntdeckenRoute: typeof EntdeckenRoute
   StartRoute: typeof StartRoute
+  UnternehmenRoute: typeof UnternehmenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -173,6 +186,13 @@ declare module '@tanstack/react-router' {
       path: '/start'
       fullPath: '/start'
       preLoaderRoute: typeof StartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unternehmen': {
+      id: '/unternehmen'
+      path: '/unternehmen'
+      fullPath: '/unternehmen'
+      preLoaderRoute: typeof UnternehmenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/canvas': {
@@ -229,6 +249,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   EntdeckenRoute: EntdeckenRoute,
   StartRoute: StartRoute,
+  UnternehmenRoute: UnternehmenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

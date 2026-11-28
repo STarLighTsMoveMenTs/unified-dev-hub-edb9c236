@@ -16,6 +16,9 @@ import {
   Zap,
   Layers,
   Network,
+  Building2,
+  Mail,
+  FileText,
 } from "lucide-react";
 
 export type NavSection = {
@@ -36,6 +39,17 @@ export const navSections: NavSection[] = [
       { label: "Kategorien", icon: Layers, hash: "kategorien", description: "Nach Bereich filtern" },
       { label: "Ecosystem Directory", icon: Boxes, hash: "verzeichnis", description: "Alle Einträge" },
       { label: "Tech-Stack-Suche", icon: Terminal, hash: "suche", description: "Nach Stack filtern" },
+    ],
+  },
+  {
+    to: "/unternehmen",
+    label: "Unternehmen",
+    icon: Building2,
+    focus: "Importierte Unternehmensreferenzen, getrennte Linkbereiche und persönliche Kontaktentwürfe.",
+    sub: [
+      { label: "Verzeichnis", icon: Building2, hash: "verzeichnis", description: "Alle Referenzen" },
+      { label: "Linkbereiche", icon: Mail, hash: "links", description: "Links & Entwürfe" },
+      { label: "Quelldateien", icon: FileText, hash: "quellen", description: "Herkunft & Status" },
     ],
   },
   {
